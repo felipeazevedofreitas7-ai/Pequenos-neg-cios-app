@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pequenos Negócios</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#171827;
+    min-height:100vh;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #e5e7ef;
+}
+
+.nav{
+    max-width:1250px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#6746f5;
+    font-size:20px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.logoIcon{
+    width:42px;
+    height:42px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,#6746f5,#9b7cff);
+    color:white;
+    box-shadow:0 8px 20px #6746f544;
+}
+
+.search{
+    flex:1;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    padding:13px 15px 13px 43px;
+    border:1px solid #e1e3eb;
+    border-radius:14px;
+    outline:none;
+    background:#f7f8fc;
+}
+
+.search span{
+    position:absolute;
+    left:15px;
+    top:12px;
+}
+
+.navBtns{
+    display:flex;
+    gap:8px;
+}
+
+.iconBtn{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:13px;
+    cursor:pointer;
+    background:#f0eff8;
+    font-size:18px;
+}
+
+main{
+    max-width:1250px;
+    margin:auto;
+    padding:25px 20px 100px;
+}
+
+.hero{
+    min-height:300px;
+    padding:40px;
+    border-radius:28px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 85% 20%,#ffffff33 0 80px,transparent 81px),
+    radial-gradient(circle at 75% 90%,#00e0ff44 0 100px,transparent 101px),
+    linear-gradient(135deg,#6044ed,#8b6cf8,#6946e8);
+    box-shadow:0 20px 50px #6044ed33;
+}
+
+.hero h1{
+    font-size:40px;
+    max-width:650px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:650px;
+    line-height:1.6;
+    font-size:16px;
+    opacity:.93;
+}
+
+.heroButtons{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+button{
+    cursor:pointer;
+}
+
+.btn{
+    border:0;
+    border-radius:12px;
+    padding:13px 18px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btnWhite{
+    background:white;
+    color:#6044ed;
+}
+
+.btnPurple{
+    background:#6044ed;
+    color:white;
+}
+
+.btnLight{
+    background:#f0edff;
+    color:#6044ed;
+}
+
+.section{
+    margin-top:35px;
+}
+
+.sectionTitle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.sectionTitle h2{
+    font-size:23px;
+}
+
+.categories{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+}
+
+.category{
+    min-width:110px;
+    padding:17px 10px;
+    background:white;
+    border:1px solid #e5e6ee;
+    border-radius:17px;
+    text-align:center;
+    transition:.2s;
+}
+
+.category:hover{
+    transform:translateY(-4px);
+    border-color:#8066f5;
+}
+
+.category div{
+    font-size:28px;
+    margin-bottom:7px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e5e6ee;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #11111108;
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px #11111112;
+}
+
+.cardBody{
+    padding:16px;
+}
+
+.storeImage{
+    height:125px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    background:linear-gradient(135deg,#ebe7ff,#f5f3ff);
+}
+
+.productImage{
+    height:165px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    background:#f2f3f9;
+}
+
+.storeName{
+    font-size:17px;
+    font-weight:bold;
+}
+
+.muted{
+    color:#737786;
+    font-size:13px;
+}
+
+.rating{
+    color:#f5a623;
+    margin:7px 0;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.favorite{
+    position:absolute;
+    right:10px;
+    top:10px;
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    font-size:18px;
+    box-shadow:0 4px 12px #0002;
+}
+
+.productCard{
+    position:relative;
+}
+
+.buy{
+    width:100%;
+    margin-top:10px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    background:white;
+    border:1px solid #e5e6ee;
+    border-radius:18px;
+    padding:20px;
+}
+
+.statIcon{
+    font-size:25px;
+}
+
+.statValue{
+    font-size:24px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.supplier{
+    padding:18px;
+}
+
+.supplierTop{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.supplierIcon{
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    background:linear-gradient(135deg,#00b894,#00cec9);
+    color:white;
+    font-size:25px;
+}
+
+.tag{
+    display:inline-block;
+    background:#eeeaff;
+    color:#6247e8;
+    border-radius:8px;
+    padding:6px 8px;
+    margin:8px 3px 0 0;
+    font-size:11px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:500;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modalBox{
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:24px;
+    padding:25px;
+}
+
+.modalHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:#f1f2f5;
+}
+
+.form{
+    margin-bottom:15px;
+}
+
+.form label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form input,
+.form select,
+.form textarea{
+    width:100%;
+    border:1px solid #dddfe7;
+    border-radius:11px;
+    padding:13px;
+    outline:none;
+}
+
+.form textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.cartItem{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid #e6e7ed;
+}
+
+.cartEmoji{
+    width:55px;
+    height:55px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    background:#f1f2f8;
+    font-size:28px;
+}
+
+.cartInfo{
+    flex:1;
+}
+
+.remove{
+    border:0;
+    padding:8px;
+    border-radius:8px;
+    color:#d22;
+    background:#ffe8e8;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 0;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#191a22;
+    color:white;
+    padding:15px 20px;
+    border-radius:13px;
+    display:none;
+    z-index:1000;
+}
+
+.toast.show{
+    display:block;
+}
+
+.bottom{
+    display:none;
+}
+
+@media(max-width:1000px){
+
+.grid{
+    grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+@media(max-width:700px){
+
+.nav{
+    padding:10px;
+}
+
+.logo span{
+    display:none;
+}
+
+.grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.hero{
+    padding:28px;
+}
+
+.hero h1{
+    font-size:30px;
+}
+
+.productImage{
+    height:130px;
+    font-size:52px;
+}
+
+.bottom{
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    border-top:1px solid #ddd;
+    z-index:200;
+    justify-content:space-around;
+    padding:8px;
+}
+
+.bottom button{
+    border:0;
+    background:none;
+    font-size:11px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+<div class="logoIcon">🏪</div>
+<span>Pequenos Negócios</span>
+</div>
+
+<div class="search">
+
+<span>🔎</span>
+
+<input
+id="search"
+placeholder="Pesquisar produtos, lojas ou fornecedores..."
+oninput="search()">
+
+</div>
+
+<div class="navBtns">
+
+<button class="iconBtn" onclick="openCart()">🛒</button>
+
+<button class="iconBtn" onclick="toggleDark()">🌙</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+<h1>
+Seu pequeno negócio pode chegar muito mais longe. 🚀
+</h1>
+
+<p>
+Venda seus produtos, encontre clientes, descubra fornecedores,
+crie sua loja e organize suas vendas em um único aplicativo.
+</p>
+
+<div class="heroButtons">
+
+<button class="btn btnWhite"
+onclick="openModal('storeModal')">
+🏪 Criar minha loja
+</button>
+
+<button class="btn"
+style="background:#4e36c9;color:white"
+onclick="openModal('productModal')">
+📦 Cadastrar produto
+</button>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="sectionTitle">
+<h2>Explore categorias</h2>
+</div>
+
+<div class="categories">
+
+<div class="category" onclick="category('Roupas')">
+<div>👕</div>Roupas
+</div>
+
+<div class="category" onclick="category('Eletrônicos')">
+<div>📱</div>Eletrônicos
+</div>
+
+<div class="category" onclick="category('Casa')">
+<div>🏠</div>Casa
+</div>
+
+<div class="category" onclick="category('Beleza')">
+<div>💄</div>Beleza
+</div>
+
+<div class="category" onclick="category('Alimentos')">
+<div>🍔</div>Alimentos
+</div>
+
+<div class="category" onclick="category('Artesanato')">
+<div>🎨</div>Artesanato
+</div>
+
+<div class="category" onclick="category('Serviços')">
+<div>🛠️</div>Serviços
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="sectionTitle">
+<h2>Meu negócio 📊</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="statIcon">💰</div>
+<div class="statValue" id="sales">R$ 0,00</div>
+<div class="muted">Vendas</div>
+</div>
+
+<div class="stat">
+<div class="statIcon">📦</div>
+<div class="statValue" id="productCount">0</div>
+<div class="muted">Produtos</div>
+</div>
+
+<div class="stat">
+<div class="statIcon">❤️</div>
+<div class="statValue" id="favCount">0</div>
+<div class="muted">Favoritos</div>
+</div>
+
+<div class="stat">
+<div class="statIcon">🛒</div>
+<div class="statValue" id="cartCount">0</div>
+<div class="muted">Carrinho</div>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="stores">
+
+<div class="sectionTitle">
+<h2>🏪 Lojas em destaque</h2>
+</div>
+
+<div class="grid" id="storesGrid"></div>
+
+</section>
+
+
+<section class="section" id="products">
+
+<div class="sectionTitle">
+<h2>🔥 Produtos populares</h2>
+</div>
+
+<div class="grid" id="productsGrid"></div>
+
+</section>
+
+
+<section class="section" id="suppliers">
+
+<div class="sectionTitle">
+<h2>🤝 Fornecedores</h2>
+</div>
+
+<div class="grid" id="suppliersGrid"></div>
+
+</section>
+
+</main>
+
+
+<div class="bottom">
+
+<button onclick="topPage()">🏠<br>Início</button>
+
+<button onclick="go('stores')">🏪<br>Lojas</button>
+
+<button onclick="go('products')">🛍️<br>Produtos</button>
+
+<button onclick="go('suppliers')">🤝<br>Fornecedores</button>
+
+<button onclick="openCart()">🛒<br>Carrinho</button>
+
+</div>
+
+
+<!-- MODAL LOJA -->
+
+<div class="modal" id="storeModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h2>Criar loja 🏪</h2>
+
+<button class="close"
+onclick="closeModal('storeModal')">
+✕
+</button>
+
+</div>
+
+<div class="form">
+
+<label>Nome da loja</label>
+
+<input id="storeName"
+placeholder="Ex.: Loja do Felipe">
+
+</div>
+
+<div class="form">
+
+<label>Categoria</label>
+
+<select id="storeCategory">
+
+<option>Roupas</option>
+<option>Eletrônicos</option>
+<option>Casa</option>
+<option>Beleza</option>
+<option>Alimentos</option>
+<option>Artesanato</option>
+<option>Serviços</option>
+
+</select>
+
+</div>
+
+<div class="form">
+
+<label>Descrição</label>
+
+<textarea id="storeDescription"
+placeholder="Fale sobre sua loja..."></textarea>
+
+</div>
+
+<button class="btn btnPurple"
+style="width:100%"
+onclick="createStore()">
+
+Criar minha loja
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MODAL PRODUTO -->
+
+<div class="modal" id="productModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h2>Novo produto 📦</h2>
+
+<button class="close"
+onclick="closeModal('productModal')">
+✕
+</button>
+
+</div>
+
+<div class="form">
+
+<label>Nome do produto</label>
+
+<input id="productName"
+placeholder="Ex.: Camiseta personalizada">
+
+</div>
+
+<div class="form">
+
+<label>Preço</label>
+
+<input id="productPrice"
+type="number"
+step="0.01"
+placeholder="49.90">
+
+</div>
+
+<div class="form">
+
+<label>Categoria</label>
+
+<select id="productCategory">
+
+<option>Roupas</option>
+<option>Eletrônicos</option>
+<option>Casa</option>
+<option>Beleza</option>
+<option>Alimentos</option>
+<option>Artesanato</option>
+<option>Serviços</option>
+
+</select>
+
+</div>
+
+<button class="btn btnPurple"
+style="width:100%"
+onclick="createProduct()">
+
+Cadastrar produto
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- CARRINHO -->
+
+<div class="modal" id="cartModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h2>Meu carrinho 🛒</h2>
+
+<button class="close"
+onclick="closeModal('cartModal')">
+✕
+</button>
+
+</div>
+
+<div id="cart"></div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+let stores =
+JSON.parse(localStorage.getItem("stores")) || [
+
+{
+name:"Estilo Urbano",
+category:"Roupas",
+emoji:"👕",
+location:"Rio de Janeiro",
+rating:"4.9",
+description:"Moda casual e acessórios."
+},
+
+{
+name:"Tech Mania",
+category:"Eletrônicos",
+emoji:"📱",
+location:"São Paulo",
+rating:"4.8",
+description:"Tecnologia e acessórios."
+},
+
+{
+name:"Casa & Arte",
+category:"Casa",
+emoji:"🏠",
+location:"Belo Horizonte",
+rating:"4.7",
+description:"Produtos para sua casa."
+},
+
+{
+name:"Beleza Natural",
+category:"Beleza",
+emoji:"💄",
+location:"Curitiba",
+rating:"4.9",
+description:"Produtos de beleza."
+}
+
+];
+
+
+let products =
+JSON.parse(localStorage.getItem("products")) || [
+
+{
+name:"Camiseta Premium",
+price:59.90,
+category:"Roupas",
+emoji:"👕",
+store:"Estilo Urbano"
+},
+
+{
+name:"Fone Bluetooth",
+price:89.90,
+category:"Eletrônicos",
+emoji:"🎧",
+store:"Tech Mania"
+},
+
+{
+name:"Luminária Decorativa",
+price:74.90,
+category:"Casa",
+emoji:"💡",
+store:"Casa & Arte"
+},
+
+{
+name:"Kit de Beleza",
+price:49.90,
+category:"Beleza",
+emoji:"💄",
+store:"Beleza Natural"
+},
+
+{
+name:"Caneca Personalizada",
+price:39.90,
+category:"Artesanato",
+emoji:"☕",
+store:"Casa & Arte"
+},
+
+{
+name:"Caixa de Doces",
+price:29.90,
+category:"Alimentos",
+emoji:"🍫",
+store:"Doces da Vila"
+}
+
+];
+
+
+let suppliers=[
+
+{
+name:"Mega Distribuidora",
+category:"Eletrônicos",
+location:"São Paulo",
+emoji:"📦",
+tags:["Atacado","Revenda","Entrega"]
+},
+
+{
+name:"Fashion Atacado",
+category:"Roupas",
+location:"São Paulo",
+emoji:"👚",
+tags:["Moda","Atacado","Revenda"]
+},
+
+{
+name:"Casa Mix",
+category:"Casa",
+location:"Rio de Janeiro",
+emoji:"🏠",
+tags:["Decoração","Atacado"]
+},
+
+{
+name:"Beleza Distribuidora",
+category:"Beleza",
+location:"Minas Gerais",
+emoji:"💄",
+tags:["Cosméticos","Revenda"]
+}
+
+];
+
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let favorites =
+JSON.parse(localStorage.getItem("favorites")) || [];
+
+let sales =
+Number(localStorage.getItem("sales")) || 0;
+
+
+function money(value){
+
+return value.toLocaleString("pt-BR",{
+style:"currency",
+currency:"BRL"
+});
+
+}
+
+
+function renderStores(list=stores){
+
+const grid=document.getElementById("storesGrid");
+
+grid.innerHTML="";
+
+list.forEach((s,i)=>{
+
+grid.innerHTML+=`
+
+<div class="card">
+
+<div class="storeImage">
+${s.emoji}
+</div>
+
+<div class="cardBody">
+
+<div class="storeName">
+${s.name}
+</div>
+
+<div class="rating">
+⭐ ${s.rating}
+</div>
+
+<div class="muted">
+📍 ${s.location}
+</div>
+
+<p class="muted" style="margin-top:8px">
+${s.description}
+</p>
+
+<button
+class="btn btnPurple"
+style="width:100%;margin-top:12px"
+onclick="openStore(${i})">
+
+Ver loja
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function renderProducts(list=products){
+
+const grid=document.getElementById("productsGrid");
+
+grid.innerHTML="";
+
+list.forEach((p,i)=>{
+
+let favorite=favorites.includes(i);
+
+grid.innerHTML+=`
+
+<div class="card productCard">
+
+<button
+class="favorite"
+onclick="favorite(${i})">
+
+${favorite?"❤️":"🤍"}
+
+</button>
+
+<div class="productImage">
+${p.emoji}
+</div>
+
+<div class="cardBody">
+
+<div class="muted">
+${p.category}
+</div>
+
+<div class="storeName">
+${p.name}
+</div>
+
+<div class="price">
+${money(p.price)}
+</div>
+
+<div class="muted">
+🏪 ${p.store}
+</div>
+
+<button
+class="btn btnPurple buy"
+onclick="addCart(${i})">
+
+🛒 Adicionar ao carrinho
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+updateStats();
+
+}
+
+
+function renderSuppliers(){
+
+const grid=document.getElementById("suppliersGrid");
+
+grid.innerHTML="";
+
+suppliers.forEach((s,i)=>{
+
+grid.innerHTML+=`
+
+<div class="card supplier">
+
+<div class="supplierTop">
+
+<div class="supplierIcon">
+${s.emoji}
+</div>
+
+<div>
+
+<strong>${s.name}</strong>
+
+<div class="muted">
+📍 ${s.location}
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<span class="tag">
+${s.category}
+</span>
+
+${s.tags.map(t=>`
+<span class="tag">${t}</span>
+`).join("")}
+
+</div>
+
+<button
+class="btn btnPurple"
+style="width:100%;margin-top:15px"
+onclick="contactSupplier(${i})">
+
+💬 Entrar em contato
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function addCart(index){
+
+cart.push(products[index]);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+showToast("Produto adicionado ao carrinho 🛒");
+
+updateStats();
+
+}
+
+
+function openCart(){
+
+renderCart();
+
+openModal("cartModal");
+
+}
+
+
+function renderCart(){
+
+const box=document.getElementById("cart");
+
+if(cart.length===0){
+
+box.innerHTML=`
+
+<div style="text-align:center;padding:30px">
+
+<div style="font-size:50px">🛒</div>
+
+<h3>Carrinho vazio</h3>
+
+<p class="muted">
+Escolha alguns produtos para começar.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+let total=0;
+
+box.innerHTML="";
+
+cart.forEach((p,i)=>{
+
+total+=p.price;
+
+box.innerHTML+=`
+
+<div class="cartItem">
+
+<div class="cartEmoji">
+${p.emoji}
+</div>
+
+<div class="cartInfo">
+
+<strong>${p.name}</strong>
+
+<div class="muted">
+${money(p.price)}
+</div>
+
+</div>
+
+<button
+class="remove"
+onclick="removeCart(${i})">
+
+Remover
+
+</button>
+
+</div>
+
+`;
+
+});
+
+box.innerHTML+=`
+
+<div class="total">
+
+<span>Total</span>
+
+<span>${money(total)}</span>
+
+</div>
+
+<button
+class="btn btnPurple"
+style="width:100%"
+onclick="checkout()">
+
+Finalizar pedido
+
+</button>
+
+`;
+
+}
+
+
+function removeCart(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+updateStats();
+
+}
+
+
+function checkout(){
+
+if(!cart.length){
+
+showToast("Seu carrinho está vazio.");
+
+return;
+
+}
+
+let total=cart.reduce(
+(sum,p)=>sum+p.price,
+0
+);
+
+sales+=total;
+
+localStorage.setItem("sales",sales);
+
+cart=[];
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+updateStats();
+
+showToast("Pedido realizado com sucesso! 🎉");
+
+}
+
+
+function favorite(index){
+
+if(favorites.includes(index)){
+
+favorites=favorites.filter(
+x=>x!==index
+);
+
+}else{
+
+favorites.push(index);
+
+}
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+renderProducts();
+
+}
+
+
+function search(){
+
+let q=document
+.getElementById("search")
+.value
+.toLowerCase();
+
+let p=products.filter(x=>
+x.name.toLowerCase().includes(q) ||
+x.category.toLowerCase().includes(q) ||
+x.store.toLowerCase().includes(q)
+);
+
+let s=stores.filter(x=>
+x.name.toLowerCase().includes(q) ||
+x.category.toLowerCase().includes(q)
+);
+
+renderProducts(p);
+renderStores(s);
+
+}
+
+
+function category(cat){
+
+renderProducts(
+products.filter(p=>p.category===cat)
+);
+
+renderStores(
+stores.filter(s=>s.category===cat)
+);
+
+go("products");
+
+}
+
+
+function createStore(){
+
+let name=document
+.getElementById("storeName")
+.value.trim();
+
+let category=document
+.getElementById("storeCategory")
+.value;
+
+let description=document
+.getElementById("storeDescription")
+.value.trim();
+
+if(!name){
+
+showToast("Digite o nome da loja.");
+
+return;
+
+}
+
+stores.push({
+
+name,
+category,
+description:
+description ||
+"Nova loja no Pequenos Negócios.",
+emoji:"🏪",
+location:"Sua região",
+rating:"Novo"
+
+});
+
+localStorage.setItem(
+"stores",
+JSON.stringify(stores)
+);
+
+closeModal("storeModal");
+
+renderStores();
+
+showToast("Loja criada com sucesso! 🏪");
+
+}
+
+
+function createProduct(){
+
+let name=document
+.getElementById("productName")
+.value.trim();
+
+let price=Number(
+document.getElementById("productPrice")
+.value
+);
+
+let category=document
+.getElementById("productCategory")
+.value;
+
+if(!name || !price){
+
+showToast("Preencha todos os campos.");
+
+return;
+
+}
+
+products.push({
+
+name,
+price,
+category,
+emoji:"📦",
+store:"Minha Loja"
+
+});
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+closeModal("productModal");
+
+renderProducts();
+
+showToast("Produto cadastrado! 📦");
+
+}
+
+
+function openStore(index){
+
+let store=stores[index];
+
+let items=products.filter(
+p=>p.store===store.name
+);
+
+alert(
+"🏪 "+store.name+
+"\n\n"+
+store.description+
+"\n\nProdutos disponíveis: "+
+items.length
+);
+
+}
+
+
+function contactSupplier(index){
+
+let s=suppliers[index];
+
+alert(
+"🤝 "+s.name+
+"\n\n"+
+"Categoria: "+s.category+
+"\nLocalização: "+s.location+
+"\n\n"+
+"Área de conversa com o fornecedor."
+);
+
+}
+
+
+function updateStats(){
+
+document.getElementById("sales")
+.innerText=money(sales);
+
+document.getElementById("productCount")
+.innerText=products.length;
+
+document.getElementById("favCount")
+.innerText=favorites.length;
+
+document.getElementById("cartCount")
+.innerText=cart.length;
+
+}
+
+
+function openModal(id){
+
+document
+.getElementById(id)
+.classList.add("active");
+
+}
+
+
+function closeModal(id){
+
+document
+.getElementById(id)
+.classList.remove("active");
+
+}
+
+
+function showToast(text){
+
+let t=document.getElementById("toast");
+
+t.innerText=text;
+
+t.classList.add("show");
+
+setTimeout(()=>{
+t.classList.remove("show");
+},2500);
+
+}
+
+
+function go(id){
+
+document
+.getElementById(id)
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+function topPage(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+function toggleDark(){
+
+let dark=document.body.classList.toggle("dark");
+
+if(dark){
+
+document.body.style.background="#11121a";
+document.body.style.color="white";
+
+document
+.querySelectorAll(".card,.stat,.category,.modalBox,header,.bottom")
+.forEach(el=>{
+el.style.background="#1d1f29";
+el.style.color="white";
+});
+
+showToast("Modo escuro ativado 🌙");
+
+}else{
+
+location.reload();
+
+}
+
+}
+
+
+document.querySelectorAll(".modal")
+.forEach(modal=>{
+
+modal.addEventListener("click",e=>{
+
+if(e.target===modal){
+
+modal.classList.remove("active");
+
+}
+
+});
+
+});
+
+
+renderStores();
+renderProducts();
+renderSuppliers();
+updateStats();
+
+</script>
+
+</body>
+</html>
+Claro. Vou criar uma versão mais completa do Pequenos Negócios, em um único HTML, com lojas, produtos, fornecedores, busca, carrinho, favoritos, criação de loja/produto, painel de vendas e interface profissional para celular.
+HTML
+Essa versão já pode ser aberta diretamente no navegador do celular ou computador. Para virar um aplicativo Android de verdade, o mesmo projeto pode depois ser empacotado como APK e conectado a um banco de dados para que lojas, produtos, fornecedores, pedidos e usuários sejam compartilhados pela internet.
